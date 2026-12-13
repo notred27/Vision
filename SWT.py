@@ -7,7 +7,9 @@ def correct_gamma(src, gamma):
     return np.array(255*(src / 255) ** gamma, dtype = 'uint8') 
 
 
-src = cv2.imread("test3.jpg")
+if len(sys.argv) < 2:
+    sys.exit("Usage: python SWT.py <image>")
+src = cv2.imread(sys.argv[1])
 
 # src = correct_gamma(src,0.5)
 

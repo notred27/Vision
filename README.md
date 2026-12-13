@@ -17,17 +17,15 @@ Built with Python, OpenCV, Tesseract OCR, MediaPipe and gTTS.
 |---|---|
 | `handGesterRecognition.py` | The most complete version. Make an "L" with your thumb and index finger to start a capture, move your index finger to the opposite corner, then relax your hand. The area is read and spoken. |
 | `pygameWcv.py` | The colour-marker version. A pygame window has sliders to tune the HSV mask, minimum area and roundness used to track the marker. Press **S** to start a capture and **E** to end it and read the text. The slider values are saved to `data.json`. |
-| `BoundText.py` | Finds and tracks text regions across video frames, drawing boxes around words and a grid over the image. It can also run on a single photo (`test4.jpg`). |
-| `SWT.py` | An attempt at the Stroke Width Transform, a way of finding text in natural images, run on `test3.jpg`. |
+| `BoundText.py` | Finds and tracks text regions across webcam frames, drawing boxes around words. Give it an image path to run on a single photo instead, with a grid drawn over it. |
+| `SWT.py` | An attempt at the Stroke Width Transform, a way of finding text in natural images. Takes an image path. |
 | `getText.py` | Live OCR on the whole webcam frame, printed to the console. |
-| `fromScreenshot.py` | OCR on a photo (`c1.jpg`) after cleaning it up with thresholding. |
+| `fromScreenshot.py` | OCR on a photo after cleaning it up with thresholding. Takes an image path. |
 | `cvtest1.py`, `cvtest2.py` | Early tracking tests on a video file and on a webcam. |
 | `main.py` | An early contour-detection test. |
 | `kivy_main.py` | The start of a Kivy app with a camera view and a Capture button. |
 
-`inspo.ipynb` has links to the articles and papers I used.
-
-The `test*.jpg`, `c*.jpg` and `Capture.PNG` images are test photos for the OCR.
+`inspo.ipynb` has links to the articles and papers I used. `bar.png` and `dot.png` are the slider graphics for `pygameWcv.py`.
 
 ## Setup
 
@@ -42,6 +40,7 @@ The `test*.jpg`, `c*.jpg` and `Capture.PNG` images are test photos for the OCR.
 
    ```
    python handGesterRecognition.py
+   python BoundText.py photo.jpg
    ```
 
 Notes:

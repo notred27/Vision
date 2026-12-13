@@ -1,4 +1,5 @@
 import math
+import sys
 import cv2
 import numpy as np
 import pytesseract
@@ -324,8 +325,8 @@ def real_time_ocr():
             break
 
 
-def image_ocr():
-    src = cv2.imread("test4.jpg")
+def image_ocr(path):
+    src = cv2.imread(path)
 
     draw_SWT(src)
     src = draw_gridlines(src)
@@ -337,4 +338,8 @@ def image_ocr():
 
 
 
-image_ocr()
+# Read a photo if one is given, otherwise use the webcam
+if len(sys.argv) > 1:
+    image_ocr(sys.argv[1])
+else:
+    real_time_ocr()

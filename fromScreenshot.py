@@ -1,10 +1,13 @@
+import sys
 import cv2
 import numpy as np
 import pytesseract
 from PIL import Image
 pytesseract.pytesseract.tesseract_cmd = 'C:/Program Files/Tesseract-OCR/tesseract.exe'
 
-image = cv2.imread('c1.jpg')
+if len(sys.argv) < 2:
+    sys.exit("Usage: python fromScreenshot.py <image>")
+image = cv2.imread(sys.argv[1])
 
 gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 blur = cv2.GaussianBlur(gray, (11,11), 0)
