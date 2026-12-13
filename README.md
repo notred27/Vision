@@ -9,23 +9,33 @@ Built with Python, OpenCV, Tesseract OCR, MediaPipe and gTTS.
 1. **Find what you're pointing at.** Either MediaPipe tracks your hand, or an HSV colour mask tracks a coloured marker.
 2. **Mark the area.** You trace from one corner of the text to the other.
 3. **Read it.** The area is cropped, converted to greyscale and upscaled, then passed to Tesseract.
-4. **Say it.** gTTS turns the text into speech and plays it. Short sounds play when nothing is found (`audio/fail.mp3`) or the area can't be cropped (`audio/frame.mp3`).
+4. **Say it.** gTTS turns the text into speech and plays it. Short sounds play when nothing is found (`fail.mp3`) or the area can't be cropped (`frame.mp3`).
+
+## Layout
+
+```
+read_aloud/        the two read-aloud prototypes
+  audio/           sounds for "no text found" and "couldn't crop"
+  assets/          slider graphics for the colour-marker version
+  data.json        saved colour-marker settings
+text_detection/    experiments with finding and reading text
+early_tests/       first tracking and UI tests
+notes/             links to the articles and papers I used
+```
 
 ## Scripts
 
 | Script | What it does |
 |---|---|
-| `handGesterRecognition.py` | The most complete version. Make an "L" with your thumb and index finger to start a capture, move your index finger to the opposite corner, then relax your hand. The area is read and spoken. |
-| `pygameWcv.py` | The colour-marker version. A pygame window has sliders to tune the HSV mask, minimum area and roundness used to track the marker. Press **S** to start a capture and **E** to end it and read the text. The slider values are saved to `data.json`. |
-| `BoundText.py` | Finds and tracks text regions across webcam frames, drawing boxes around words. Give it an image path to run on a single photo instead, with a grid drawn over it. |
-| `SWT.py` | An attempt at the Stroke Width Transform, a way of finding text in natural images. Takes an image path. |
-| `getText.py` | Live OCR on the whole webcam frame, printed to the console. |
-| `fromScreenshot.py` | OCR on a photo after cleaning it up with thresholding. Takes an image path. |
-| `cvtest1.py`, `cvtest2.py` | Early tracking tests on a video file and on a webcam. |
-| `main.py` | An early contour-detection test. |
-| `kivy_main.py` | The start of a Kivy app with a camera view and a Capture button. |
-
-`inspo.ipynb` has links to the articles and papers I used. `bar.png` and `dot.png` are the slider graphics for `pygameWcv.py`.
+| `read_aloud/handGesterRecognition.py` | The most complete version. Make an "L" with your thumb and index finger to start a capture, move your index finger to the opposite corner, then relax your hand. The area is read and spoken. |
+| `read_aloud/pygameWcv.py` | The colour-marker version. A pygame window has sliders to tune the HSV mask, minimum area and roundness used to track the marker. Press **S** to start a capture and **E** to end it and read the text. The slider values are saved to `data.json`. |
+| `text_detection/BoundText.py` | Finds and tracks text regions across webcam frames, drawing boxes around words. Give it an image path to run on a single photo instead, with a grid drawn over it. |
+| `text_detection/SWT.py` | An attempt at the Stroke Width Transform, a way of finding text in natural images. Takes an image path. |
+| `text_detection/getText.py` | Live OCR on the whole webcam frame, printed to the console. |
+| `text_detection/fromScreenshot.py` | OCR on a photo after cleaning it up with thresholding. Takes an image path. |
+| `early_tests/cvtest1.py`, `cvtest2.py` | Early tracking tests on a video file and on a webcam. |
+| `early_tests/main.py` | An early contour-detection test. |
+| `early_tests/kivy_main.py` | The start of a Kivy app with a camera view and a Capture button. |
 
 ## Setup
 
@@ -39,8 +49,8 @@ Built with Python, OpenCV, Tesseract OCR, MediaPipe and gTTS.
 3. Run a script, for example:
 
    ```
-   python handGesterRecognition.py
-   python BoundText.py photo.jpg
+   python read_aloud/handGesterRecognition.py
+   python text_detection/BoundText.py photo.jpg
    ```
 
 Notes:

@@ -8,10 +8,16 @@ import pytesseract
 from gtts import gTTS 
 import os
 
+# Files are found next to this script, wherever it is run from
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+def play(path):
+    os.system('"' + path + '"')
+
 pytesseract.pytesseract.tesseract_cmd = 'C:/Program Files/Tesseract-OCR/tesseract.exe'
 
 
-color_data = json.load(open("data.json", "r"))[0]
+color_data = json.load(open(os.path.join(HERE, "data.json"), "r"))[0]
 
 
 CAMERA_SRC = 1
@@ -84,7 +90,7 @@ def exit():
     
 
 
-    json.dump([{"mask_l":mask_l, "mask_u": mask_u, "a_min":min_area.p, "circle":circle.p}], open("data.json", "w"), indent=2)
+    json.dump([{"mask_l":mask_l, "mask_u": mask_u, "a_min":min_area.p, "circle":circle.p}], open(os.path.join(HERE, "data.json"), "w"), indent=2)
 
 
 
@@ -106,8 +112,8 @@ if __name__ == '__main__':
 
     cap = cv2.VideoCapture(CAMERA_SRC)
 
-    bar = pygame.image.load("bar.png").convert_alpha()
-    dot = pygame.image.load("dot.png").convert_alpha()
+    bar = pygame.image.load(os.path.join(HERE, "assets", "bar.png")).convert_alpha()
+    dot = pygame.image.load(os.path.join(HERE, "assets", "dot.png")).convert_alpha()
 
 
 
@@ -221,10 +227,10 @@ if __name__ == '__main__':
                     captured_text = pytesseract.image_to_string(startFrame, config="-l eng --oem 3 --psm 11")
                     speech = gTTS(text=captured_text, lang='en', slow=False)
 
-                    speech.save("audio.mp3") 
+                    speech.save(os.path.join(HERE, "audio", "audio.mp3"))
   
                     # Playing the converted file 
-                    os.system("audio.mp3") 
+                    play(os.path.join(HERE, "audio", "audio.mp3")) 
 
             # elif event.type == pygame.KEYUP:
             #     if event.key == pygame.K_SPACE:

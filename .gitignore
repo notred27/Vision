@@ -6,8 +6,7 @@ venv/
 .venv/
 
 # Speech generated while running
-audio.mp3
-audio/audio[0-9]*.mp3
+read_aloud/audio/audio*.mp3
 
 # Editor and OS files
 .vscode/

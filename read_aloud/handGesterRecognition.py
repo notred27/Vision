@@ -5,6 +5,12 @@ import pytesseract
 from gtts import gTTS 
 import os
 
+# Files are found next to this script, wherever it is run from
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+def play(path):
+    os.system('"' + path + '"')
+
 pytesseract.pytesseract.tesseract_cmd = 'C:/Program Files/Tesseract-OCR/tesseract.exe'
 
 
@@ -123,10 +129,10 @@ class ImageCapturer:
             if captured_text != "":
                 speech = gTTS(text=captured_text, lang='en', slow=False)
 
-                speech.save("audio\\audio" + str(self.num) + ".mp3") 
+                speech.save(os.path.join(HERE, "audio", "audio" + str(self.num) + ".mp3"))
 
                 # Playing the converted file 
-                os.system("audio\\audio" + str(self.num) + ".mp3") 
+                play(os.path.join(HERE, "audio", "audio" + str(self.num) + ".mp3"))
                 self.num+=1
 
             else:
@@ -135,11 +141,11 @@ class ImageCapturer:
                 # speech.save("audio\\fail.mp3") 
 
                 # Play failed audio
-                os.system("audio\\fail.mp3") 
+                play(os.path.join(HERE, "audio", "fail.mp3"))
 
         except:
             # Playing hand audio
-            os.system("audio\\frame.mp3") 
+            play(os.path.join(HERE, "audio", "frame.mp3"))
 
 
 
