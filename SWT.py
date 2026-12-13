@@ -7,7 +7,7 @@ def correct_gamma(src, gamma):
     return np.array(255*(src / 255) ** gamma, dtype = 'uint8') 
 
 
-src = cv2.imread("C:\\Users\\miker\\Documents\\GitHub\\Vision\\test3.jpg")
+src = cv2.imread("test3.jpg")
 
 # src = correct_gamma(src,0.5)
 

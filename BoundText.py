@@ -325,7 +325,7 @@ def real_time_ocr():
 
 
 def image_ocr():
-    src = cv2.imread("C:\\Users\\miker\\Documents\\GitHub\\Vision\\test4.jpg")
+    src = cv2.imread("test4.jpg")
 
     draw_SWT(src)
     src = draw_gridlines(src)

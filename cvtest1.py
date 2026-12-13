@@ -5,7 +5,7 @@ from PIL import Image
 
 pytesseract.pytesseract.tesseract_cmd = 'C:/Program Files/Tesseract-OCR/tesseract.exe'
 
-input_video_path = 'C:\\Users\\miker\\Desktop\\cv_test1.mp4'
+input_video_path = 'cv_test1.mp4'  # a test video (not included in the repo)
 
 # Capture when space bar is held down, trace bottom left to right, and then side bottom to top
 # Capture when you see a hand with fingers pointing in an L

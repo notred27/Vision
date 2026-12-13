@@ -1,0 +1,8 @@
+opencv-python
+numpy
+Pillow
+pytesseract
+mediapipe
+gTTS
+pygame
+kivy
